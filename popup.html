@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Dark Mode</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="extension-container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </div>
+        <div class="title-wrap">
+          <h1>Smart Dark Mode</h1>
+          <span class="subtitle">Website Control</span>
+        </div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="globalToggle">
+        <span class="slider round"></span>
+      </label>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="tab-current">Site</button>
+      <button class="tab-btn" data-tab="tab-global">Global</button>
+      <button class="tab-btn" data-tab="tab-disabled">Excluded</button>
+      <button class="tab-btn" data-tab="tab-system">System</button>
+    </nav>
+
+    <main class="content">
+      <section id="tab-current" class="tab-panel active">
+        <div class="card current-domain-card">
+          <div class="card-header">
+            <span class="label">Current Website</span>
+            <span id="currentDomainText" class="domain-badge">detecting...</span>
+          </div>
+          <div class="site-toggle-row">
+            <span>Enable Dark Mode on this site</span>
+            <label class="switch small">
+              <input type="checkbox" id="siteToggle">
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h3>Dark Engine Mode</h3>
+            <button id="resetSiteBtn" class="link-btn">Reset to Global</button>
+          </div>
+          <p class="desc">Try different engines if stubborn tables or white backgrounds fail.</p>
+          <div class="mode-selector">
+            <button class="mode-btn active" data-mode="smart">
+              <span class="mode-name">Smart Invert</span>
+              <span class="mode-sub">Filter Invert</span>
+            </button>
+            <button class="mode-btn" data-mode="aggressive">
+              <span class="mode-name">Aggressive</span>
+              <span class="mode-sub">Fix White/Tables</span>
+            </button>
+            <button class="mode-btn" data-mode="highcontrast">
+              <span class="mode-name">OLED Black</span>
+              <span class="mode-sub">High Contrast</span>
+            </button>
+            <button class="mode-btn" data-mode="dimmed">
+              <span class="mode-name">Warm Dimmed</span>
+              <span class="mode-sub">Low Glare</span>
+            </button>
+            <button class="mode-btn full-width" data-mode="custombg">
+              <span class="mode-name">Custom Background</span>
+              <span class="mode-sub">Targeted BG Color</span>
+            </button>
+          </div>
+
+          <div id="siteCustomBgRow" class="color-picker-row hidden">
+            <label for="siteCustomBgColor">Background Color:</label>
+            <input type="color" id="siteCustomBgColor" value="#111827">
+          </div>
+
+          <div class="toggle-option-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="siteProtectImages" checked>
+              <span>Protect Images & Media (keep natural colors)</span>
+            </label>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span>Brightness</span>
+              <span id="siteBrightnessVal">100%</span>
+            </div>
+            <input type="range" id="siteBrightness" min="50" max="150" value="100">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span>Contrast</span>
+              <span id="siteContrastVal">100%</span>
+            </div>
+            <input type="range" id="siteContrast" min="50" max="150" value="100">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span>Warmth / Sepia</span>
+              <span id="siteSepiaVal">0%</span>
+            </div>
+            <input type="range" id="siteSepia" min="0" max="100" value="0">
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-global" class="tab-panel">
+        <div class="card">
+          <h3>Global Default Strategy</h3>
+          <p class="desc">Default dark mode engine for all websites.</p>
+          <div class="mode-selector">
+            <button class="global-mode-btn active" data-gmode="smart">
+              <span class="mode-name">Smart Invert</span>
+            </button>
+            <button class="global-mode-btn" data-gmode="aggressive">
+              <span class="mode-name">Aggressive</span>
+            </button>
+            <button class="global-mode-btn" data-gmode="highcontrast">
+              <span class="mode-name">OLED Black</span>
+            </button>
+            <button class="global-mode-btn" data-gmode="dimmed">
+              <span class="mode-name">Warm Dimmed</span>
+            </button>
+            <button class="global-mode-btn full-width" data-gmode="custombg">
+              <span class="mode-name">Custom Background</span>
+            </button>
+          </div>
+
+          <div id="globalCustomBgRow" class="color-picker-row hidden">
+            <label for="globalCustomBgColor">Global Background Color:</label>
+            <input type="color" id="globalCustomBgColor" value="#111827">
+          </div>
+
+          <div class="toggle-option-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="globalProtectImages" checked>
+              <span>Protect Images & Media by Default</span>
+            </label>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span>Global Brightness</span>
+              <span id="globalBrightnessVal">100%</span>
+            </div>
+            <input type="range" id="globalBrightness" min="50" max="150" value="100">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span>Global Contrast</span>
+              <span id="globalContrastVal">100%</span>
+            </div>
+            <input type="range" id="globalContrast" min="50" max="150" value="100">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span>Global Warmth / Sepia</span>
+              <span id="globalSepiaVal">0%</span>
+            </div>
+            <input type="range" id="globalSepia" min="0" max="100" value="0">
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-disabled" class="tab-panel">
+        <div class="card">
+          <div class="card-title-row">
+            <h3>Disabled Websites</h3>
+            <button id="clearDisabledBtn" class="link-btn danger">Clear All</button>
+          </div>
+          <p class="desc">Websites manually excluded from Dark Mode.</p>
+          <div id="disabledList" class="disabled-list"></div>
+        </div>
+      </section>
+
+      <section id="tab-system" class="tab-panel">
+        <div class="card">
+          <h3>Chrome & System Dark Mode</h3>
+          <div id="systemStatusBox" class="status-box">
+            <span id="systemStatusText">Detecting system status...</span>
+          </div>
+          <p class="desc">If Chrome theme does not reflect dark mode globally, open Chrome Settings to enable system dark mode appearance.</p>
+          <button id="openChromeSettingsBtn" class="action-btn">Open Chrome Appearance Settings</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="statusMessage">Settings saved automatically</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
